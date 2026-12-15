@@ -1,6 +1,6 @@
 ---
 name: anysite-mcp
-description: How to use the anysite MCP server effectively - the meta-tools (discover, execute, get_page, query_cache, export_data, search_requests, merge_data with join_on enrichment), the interactive entity table and lead review (show_entity_table, review_leads), the source map for GTM signals (funding, hiring, tech stack, reviews, news, launches), email finding cascades, domain->company resolution, and cost-aware calling patterns. Consult this before any anysite data work. Use when unsure which source or endpoint covers a data need, how much a call costs / how many credits, why an endpoint is 'not found', how to reuse a cache_key, how to paginate or re-filter cached results, or how to combine sources into a signal chain.
+description: How to use the anysite MCP server effectively - the meta-tools (discover, execute, get_page, query_cache, export_data, search_requests, merge_data with join_on enrichment), the interactive entity table and lead review (show_entity_table, show_entity_table with mode="review"), the source map for GTM signals (funding, hiring, tech stack, reviews, news, launches), email finding cascades, domain->company resolution, and cost-aware calling patterns. Consult this before any anysite data work. Use when unsure which source or endpoint covers a data need, how much a call costs / how many credits, why an endpoint is 'not found', how to reuse a cache_key, how to paginate or re-filter cached results, or how to combine sources into a signal chain.
 ---
 
 # Anysite MCP — usage guide
@@ -21,7 +21,7 @@ how to call them, which sources cover which GTM need, and how to not waste credi
 | `search_requests(source, category, endpoint, query, since, until, limit, offset)` | Find past execute() calls and their cache_keys — 7-day history, works across sessions | free |
 | `merge_data(cache_keys, dedupe_by, join_on, combine, unmatched)` | Stack results (append + `dedupe_by`) or ENRICH the first key's rows with the later keys by `join_on` — see Tables, joins and lead review | free |
 | `show_entity_table(cache_key, title, initial_filters, sort, columns, group_by, inherit_state_from)` | Interactive table of companies/people for the user — only when the result carries `view.type = "entity_table"` | free |
-| `review_leads(cache_key, title)` / `record_review(cache_key, row_ids, decision)` | One-company-at-a-time Yes/No/Skip cards over a companies table; `record_review` saves answers given in chat | free |
+| `show_entity_table(mode="review", cache_key, title)` / `record_review(cache_key, row_ids, decision)` | One-company-at-a-time Yes/No/Skip cards over a companies table; `record_review` saves answers given in chat | free |
 
 ### Rules that prevent 90% of failures
 
@@ -91,7 +91,7 @@ pasting rows into chat; Claude Code renders no apps — there, work with `get_pa
   name, ~3 credits) and join with `join_on=["domain","linkedin_url","company_id"],
   unmatched="drop"` — cheaper than live per-company Crunchbase profiles.
 - **Lead review.** When the user wants to go through companies one by one ("qualify these",
-  "triage", "swipe through"), call `review_leads(cache_key)` on a companies result. Decisions
+  "triage", "swipe through"), call `show_entity_table(mode="review", cache_key=<cache_key>)` on a companies result. Decisions
   land in the table's review column. On `action=review_done ... attributes=review=yes`, the
   `selection` cache_key holds the approved companies — hand them to people sourcing, CRM
   prospecting or outreach. No cards rendered → ask in chat and save with

@@ -18,12 +18,12 @@ mapped fields).
 ### 1. Inventory
 
 ```
-crm_get_schema(object_type="contacts") / (object_type="companies")
+crm_read(operation="get_schema", object_type="contacts") / (object_type="companies")
 ```
 Use `properties` filtering when you only need specific fields — the full schema is large.
 Then page through records:
 ```
-crm_query_records(object_type=..., properties=[key fields], after=<cursor>)
+crm_read(operation="query_records", object_type=..., properties=[key fields], after=<cursor>)
 ```
 Audit scope: whole portal if small; else the working list + a stated sample. Say which.
 

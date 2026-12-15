@@ -12,8 +12,8 @@ One account, twenty minutes of research, one page the user can read in the eleva
 ### 1. CRM context (if connected)
 
 ```
-crm_query_records(object_type="companies", search="<name or domain>")
-crm_query_records(object_type="contacts", search="<domain>")   # linked people
+crm_read(operation="query_records", object_type="companies", search="<name or domain>")
+crm_read(operation="query_records", object_type="contacts", search="<domain>")   # linked people
 ```
 What we already know: fields, mapped scores/signals, who we talk to, what stage. The brief
 must not contradict the CRM — where outside data disagrees (e.g. new title), flag it as
@@ -81,5 +81,5 @@ When the next step is a cold message, hand a single dated fact + its angle to
 
 None by default. If the user asks to save the brief: a note via the CRM UI is their
 fastest path (note-writing is not exposed through crm_* tools); offer the brief as text
-they can paste, or stamp mapped summary fields via `crm_upsert_companies` (dry-run first)
+they can paste, or stamp mapped summary fields via `crm_write(operation="upsert_companies")` (dry-run first)
 only if the profile maps them.

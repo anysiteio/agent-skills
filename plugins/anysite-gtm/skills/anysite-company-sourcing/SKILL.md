@@ -110,7 +110,7 @@ exactly the fresh-funded targets a list is built for.
    sub-segmenting — don't re-execute.
 6. **Show it** (clients that render MCP Apps): `show_entity_table(cache_key,
    title=<intent>)` instead of pasting rows; when the user wants to qualify the
-   list one by one, `review_leads(cache_key)` — the approved companies come back
+   list one by one, `show_entity_table(mode="review", cache_key=<cache_key>)` — the approved companies come back
    as a cache_key for people sourcing or CRM push (`anysite-mcp` → Tables, joins
    and lead review).
 

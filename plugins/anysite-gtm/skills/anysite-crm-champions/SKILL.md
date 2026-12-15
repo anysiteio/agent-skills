@@ -28,7 +28,7 @@ Only tier 1 people are **champions** — someone who got real value from the pro
 contact on a lost or open deal who moves is "warm familiarity", a weaker play; label it so.
 
 ```
-crm_query_records(object_type="contacts", list_id=... | search=...,
+crm_read(operation="query_records", object_type="contacts", list_id=... | search=...,
                   properties=[record_id, email, linkedin_url, <company field>, jobtitle])
 ```
 
@@ -96,7 +96,7 @@ dry-run and show the diff, even for small batches:
 
 - Update the old contact: new title/company per profile mapping (these need `overwrite` in
   the profile — job data is volatile by design).
-- New account: `crm_upsert_companies` (match by domain, `allow_create` per profile).
+- New account: `crm_write(operation="upsert_companies")` (match by domain, `allow_create` per profile).
 - New email at the new company: `user_email` first (cheap), then
   `user_find_email_by_url {url: <vanity profile URL>}` (50cr, high yield; check
   `valid_email`/`email_status` before trusting). Note that creating a NEW contact record
@@ -106,7 +106,7 @@ dry-run and show the diff, even for small batches:
   association unless `overwrite_associations=true` — set it only if the user confirms the
   contact should be re-linked.
 
-Save `run_id`s; mention `crm_undo`.
+Save `run_id`s; mention `crm_write(operation="undo")`.
 
 ### 5. Report
 

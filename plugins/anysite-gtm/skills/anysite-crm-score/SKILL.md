@@ -42,7 +42,7 @@ explainable and reproducible.
 ### 2. Fetch evidence (cheap-first)
 
 ```
-crm_query_records(object_type="companies", ...) → record_id, name, domain, existing fields
+crm_read(operation="query_records", object_type="companies", ...) → record_id, name, domain, existing fields
 ```
 - Base firmographics: `companies/resolve {website, count: 3}` per domain (exact domain;
   pick the right candidate — `anysite-mcp` → Domain → company), then one batch
@@ -84,7 +84,7 @@ a thinly covered company from looking like a poor fit.
 ### 4. Write and report
 
 ```
-crm_upsert_companies(records=[{domain: "<domain>", properties:{<score field>: <value>}}],
+crm_write(operation="upsert_companies", records=[{domain: "<domain>", properties:{<score field>: <value>}}],
                      allow_create=false, overwrite_properties=[<score field>],
                      dry_run=true)  → confirm → write → run_id
 ```

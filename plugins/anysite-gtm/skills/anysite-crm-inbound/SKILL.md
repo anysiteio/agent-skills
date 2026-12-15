@@ -41,8 +41,8 @@ and `crunchbase_alias`. Funding stage matters → `crunchbase/company` via that 
 ### 3. CRM history (free, crm_* reads)
 
 ```
-crm_query_records(object_type="contacts", emails=[...])       # known already?
-crm_query_records(object_type="companies", search="<domain>")  # account history?
+crm_read(operation="query_records", object_type="contacts", emails=[...])       # known already?
+crm_read(operation="query_records", object_type="companies", search="<domain>")  # account history?
 ```
 Existing record with an owner → this is a routing question, not a research question; say
 who owns it. Closed-lost history → the verdict must mention it.

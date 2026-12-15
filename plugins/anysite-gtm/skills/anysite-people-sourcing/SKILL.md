@@ -170,7 +170,7 @@ lookup).
 4. **Free re-cuts** with `query_cache` (only on returned fields); export with
    `export_data`. In clients that render MCP Apps, show the result with
    `show_entity_table(cache_key, group_by="company_id")` so people are grouped by
-   account; people at approved accounts from `review_leads` start from that
+   account; people at approved accounts from `show_entity_table(mode="review")` start from that
    selection's company ids.
 
 **Zero results — debug in this order, don't flail:**

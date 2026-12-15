@@ -40,13 +40,13 @@ installing both duplicates the skills and the connector.
 | `merge_data` | Stacks results, or enriches one list with another by a shared key (`join_on`) | free |
 | `export_data` | Exports a result as JSON, CSV or JSONL | free |
 | `show_entity_table` | Opens companies or people as an interactive table: filter, sort, select, enrich, export | free |
-| `review_leads` | Goes through companies one card at a time: Yes / No / Skip | free |
+| `show_entity_table(mode="review")` | Goes through companies one card at a time: Yes / No / Skip | free |
 | `record_review` | Saves lead review answers given in chat | free |
 
 **CRM tools** (HubSpot, Pipedrive) appear after you enable CRM integration in your anysite
-dashboard: `crm_list_connections`, `crm_connect`, `crm_connect_status`, `crm_get_schema`,
-`crm_query_records`, `crm_upsert_contacts`, `crm_upsert_companies`, `crm_undo`. Writes are
-fill-blank by default, previewable as a dry run and reversible with `crm_undo`.
+dashboard: `crm_read(operation="list_connections")`, `crm_write(operation="connect")`, `crm_read(operation="connect_status")`, `crm_read(operation="get_schema")`,
+`crm_read(operation="query_records")`, `crm_write(operation="upsert_contacts")`, `crm_write(operation="upsert_companies")`, `crm_write(operation="undo")`. Writes are
+fill-blank by default, previewable as a dry run and reversible with `crm_write(operation="undo")`.
 
 The interactive table and lead review render in clients that support MCP Apps (claude.ai,
 Claude Desktop, ChatGPT). In Claude Code the same results are available through `get_page`,
@@ -166,7 +166,7 @@ Once installed, just ask:
 ```
 "Set me up"                                              → anysite-gtm-onboarding
 "Find 200 B2B SaaS companies in Germany, 50-500 people"  → anysite-company-sourcing (opens a table)
-"Let me go through them one by one"                      → review_leads cards
+"Let me go through them one by one"                      → show_entity_table(mode="review") cards
 "Add funding data and find the VP Sales at the yes ones" → Crunchbase join + anysite-people-sourcing
 "Which of my HubSpot accounts raised money this month?"  → anysite-crm-signals
 "Write a first email to this lead"                       → anysite-outreach

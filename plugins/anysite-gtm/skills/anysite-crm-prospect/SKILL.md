@@ -31,7 +31,7 @@ Estimate volume and confirm before running anything large.
 - `execute crunchbase/search` — live, adds `hiring: true`, `it_spend_*`, `valuation_*`
   filters (20cr/50 — use for precision, not volume).
 - **Let the user pick before you spend on people and emails.** Show the company result
-  with `show_entity_table`, or run `review_leads` for a Yes/No pass; only the approved
+  with `show_entity_table`, or run `show_entity_table(mode="review")` for a Yes/No pass; only the approved
   selection (a cache_key in the `[anysite-table]` message) goes on to people, emails and the
   CRM push. Funding for the list: batch the Crunchbase database and `merge_data(join_on=
   ["domain","linkedin_url","company_id"], unmatched="drop")` (`anysite-mcp` → Tables, joins
@@ -68,8 +68,8 @@ Estimate volume and confirm before running anything large.
 ### 3. Dedup against the CRM (before any create)
 
 ```
-crm_query_records(object_type="companies", search=<domain>)     # or batch by domains
-crm_query_records(object_type="contacts", emails=[...])
+crm_read(operation="query_records", object_type="companies", search=<domain>)     # or batch by domains
+crm_read(operation="query_records", object_type="contacts", emails=[...])
 ```
 Dedup is reliable by email and domain. By `linkedin_url` it is best-effort only (free-text
 `search`) — for a lead with no email whose search comes up empty, do NOT create; put it in
@@ -89,9 +89,9 @@ update, not create. Report how many were already known — it calibrates the use
 ### 4. Push — companies first, then contacts
 
 ```
-crm_upsert_companies(records=[{domain, properties per profile}],
+crm_write(operation="upsert_companies", records=[{domain, properties per profile}],
                      allow_create=true, dry_run=true)            → confirm → write
-crm_upsert_contacts(records=[{email | linkedin_url,
+crm_write(operation="upsert_contacts", records=[{email | linkedin_url,
                               properties per profile,
                               associate_company_domain: <domain>}],
                     allow_create=true, dry_run=true)             → confirm → write

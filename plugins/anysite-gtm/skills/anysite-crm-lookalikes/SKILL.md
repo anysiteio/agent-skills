@@ -18,7 +18,7 @@ and companies are the reliable path.
 ### 1. Collect the seed set
 
 ```
-crm_query_records(object_type="companies", list_id=<customers list> | search=...,
+crm_read(operation="query_records", object_type="companies", list_id=<customers list> | search=...,
                   properties=[record_id, name, domain, industry, <size/stage if mapped>])
 ```
 Need the user's help to identify "best": a customers list, a lifecycle/status field, or an
@@ -90,12 +90,12 @@ before any per-candidate enrichment.
 Rank the rows that passed the yes/no question against the confirmed pattern (same rubric
 discipline as `anysite-crm-score` — evidence per company, no guessed values, a missing
 value is "unknown", not a low score). Every row carries its reason in one line.
-Dedup against the CRM by domain (`crm_query_records`) — existing accounts drop out or get
+Dedup against the CRM by domain (`crm_read(operation="query_records")`) — existing accounts drop out or get
 flagged "already in CRM, unworked".
 
 ### 5. Hand off
 
 Output: top-N table (name, domain, why-it-matches, score) + the confirmed ICP pattern for
 reuse. In clients that render MCP Apps, open the candidates with `show_entity_table` and
-offer `review_leads` for a Yes/No pass — the approved selection is what goes to the CRM. Pushing to CRM → `anysite-crm-prospect` (its dedup/create/working-list rules apply);
+offer `show_entity_table(mode="review")` for a Yes/No pass — the approved selection is what goes to the CRM. Pushing to CRM → `anysite-crm-prospect` (its dedup/create/working-list rules apply);
 finding people at these companies → same skill. This skill itself writes nothing.

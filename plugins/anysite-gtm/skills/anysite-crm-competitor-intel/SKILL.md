@@ -32,7 +32,7 @@ searching the competitor name in `specialities`/`description`, and with
 
 Turn the user sample into a company list the user can work with: resolve the domains
 (`companies/resolve`, then one `search_sql_companies {urn: [...]}` batch) — that result
-opens as an interactive table (`show_entity_table`), and `review_leads` lets the user pick
+opens as an interactive table (`show_entity_table`), and `show_entity_table(mode="review")` lets the user pick
 the displacement targets one by one before anything is tagged in the CRM.
 
 Not website-detectable (e.g. a database vendor)? Skip to reviews and search: job posts
@@ -63,7 +63,7 @@ real audience) adds who's actively following them.
 ### 3. Cross-reference with the CRM
 
 ```
-crm_query_records(object_type="companies", search=<domain from step 1>)
+crm_read(operation="query_records", object_type="companies", search=<domain from step 1>)
 ```
 Split: already in CRM (mark as competitor-user) / net-new fits (candidates for
 `anysite-crm-prospect`).
@@ -72,7 +72,7 @@ Split: already in CRM (mark as competitor-user) / net-new fits (candidates for
 
 If the profile maps a field like `competitor_tool` / `displacement_target`:
 ```
-crm_upsert_companies(records=[{domain: "<domain>", properties:{...}}], allow_create=false,
+crm_write(operation="upsert_companies", records=[{domain: "<domain>", properties:{...}}], allow_create=false,
                      dry_run=true) → confirm → write
 ```
 (Company upserts match only by domain.)

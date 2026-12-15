@@ -10,7 +10,7 @@ the CRM, enrich only what is missing, write back only to mapped fields.
 
 ## Prerequisites
 
-1. `crm_list_connections` → an `active` connection. Missing → send the user to
+1. `crm_read(operation="list_connections")` → an `active` connection. Missing → send the user to
    `/anysite-crm-setup` (or Profile → CRM Integration in the dashboard).
 2. The `anysite-crm-profile` skill exists → its mapping is law. Missing → minimal safe mode:
    standard properties only, recommend running setup.
@@ -23,7 +23,7 @@ the CRM, enrich only what is missing, write back only to mapped fields.
 Ask (or infer from the request): which records and which fields. Pull them:
 
 ```
-crm_query_records(object_type="contacts", list_id=<working list> | search=... | emails=[...],
+crm_read(operation="query_records", object_type="contacts", list_id=<working list> | search=... | emails=[...],
                   properties=[record_id + match keys + mapped target fields])
 ```
 
@@ -89,14 +89,14 @@ Build upsert records keyed by the CRM `record_id` you pulled in step 1 — never
 the CRM for a record you already hold, and never create from an enrich flow:
 
 ```
-crm_upsert_contacts(records=[{record_id, properties:{<mapped fields only>}}],
+crm_write(operation="upsert_contacts", records=[{record_id, properties:{<mapped fields only>}}],
                     allow_create=false,
                     overwrite_properties=[<only fields marked overwrite in profile>],
                     dry_run=true)
 ```
 
 Show the diff (old → new, counts of fill/skip), get confirmation, re-run with
-`dry_run=false`. Companies go through `crm_upsert_companies`, which matches ONLY by
+`dry_run=false`. Companies go through `crm_write(operation="upsert_companies")`, which matches ONLY by
 `domain` — always include `domain` in the properties you pull in step 1; a company record
 without a domain is unwritable (report it, don't improvise a match). Keep request batches
 reasonable (≤100 records per call). Save the returned `run_id`.
@@ -104,7 +104,7 @@ reasonable (≤100 records per call). Save the returned `run_id`.
 ### 5. Report
 
 Written / filled-blank-skipped (`fill_blank_skip` = policy working, not an error) /
-enum warnings / unmatchable. Mention `crm_undo(run_id)` availability. If the profile maps
+enum warnings / unmatchable. Mention `crm_write(operation="undo", run_id=<run_id>)` availability. If the profile maps
 `anysite_last_enriched_at`, it was stamped by the mapping — say so.
 
 ## Rules specific to enrichment

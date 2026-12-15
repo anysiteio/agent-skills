@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "anysite",
-  "version": "2.7.5",
+  "version": "2.7.6",
   "description": "Anysite plugins: the full skills suite, or the GTM-only pack with guided onboarding - both bundled with the anysite MCP connector",
   "owner": {
     "name": "Anysite Skills Contributors",
@@ -12,7 +12,7 @@
     {
       "name": "anysite-skills",
       "description": "Live web data for sales, research and monitoring. Find and qualify B2B companies and people, enrich and score your CRM, catch buying signals and draft outreach; research markets, competitors, investors and people across professional networks, social media, reviews and the web; and get regular reports on what changed. The full anysite skill suite, with the anysite connector.",
-      "version": "2.7.5",
+      "version": "2.7.6",
       "author": {
         "name": "Anysite Skills Contributors",
         "email": "support@anysite.io",

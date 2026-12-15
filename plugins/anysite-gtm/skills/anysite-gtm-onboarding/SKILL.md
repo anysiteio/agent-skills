@@ -166,7 +166,7 @@ Close with a concrete first run derived from the 30-day goal, and offer to start
 If a CRM was named but not connected, the first step is `anysite-crm-setup`.
 
 Company and people lists open as an interactive table in clients that render MCP Apps
-(`show_entity_table`), and "go through them one by one" is `review_leads` — mention both
+(`show_entity_table`), and "go through them one by one" is `show_entity_table(mode="review")` — mention both
 when the first list lands, so the user knows they can filter, enrich and triage in place
 (`anysite-mcp` → Tables, joins and lead review).
 

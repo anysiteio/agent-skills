@@ -1,7 +1,7 @@
 {
   "name": "anysite-gtm",
   "displayName": "Anysite GTM",
-  "version": "1.1.2",
+  "version": "1.1.3",
   "icon": "./.claude-plugin/icon.svg",
   "description": "Find and qualify the B2B companies and people to sell to. A short onboarding learns your offer, ideal customer profile and buyer personas from your website; then build target account and contact lists from 70M+ companies and 856M+ professional profiles, add funding and buying signals, map who decides at an account, keep HubSpot or Pipedrive enriched, and draft outreach grounded in real, dated events.",
   "author": {

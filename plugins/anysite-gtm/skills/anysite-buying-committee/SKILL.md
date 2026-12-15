@@ -78,7 +78,7 @@ Rules:
 
 ## Step 5 — What the CRM already knows (read-only)
 
-`crm_query_records(object_type="contacts", search="<domain>")` → who the user already has,
+`crm_read(operation="query_records", object_type="contacts", search="<domain>")` → who the user already has,
 which of them engaged. That is where champion evidence usually comes from. No CRM → ask the
 user who they have talked to.
 
